@@ -206,3 +206,7 @@ Decisión del incremento 021 (corrección pedida por el frontend, 2026-11-12):
 Decisión del incremento 022 (seed en producción, 2026-11-26):
 
 - D-124: el seed de producción corre dentro del contenedor de Railway, en el pre-deploy tras las migraciones y solo con `RUN_SEED=true`; el workflow manual `seed.yml` pone la bandera, redespliega y la deja en `false` siempre. Se descartan `railway ssh` (exige llave de cuenta), `railway run` desde el runner (no alcanza la red privada), el proxy público (obligaría a debilitar TLS) y un endpoint HTTP (no puede crear al primer admin).
+
+Decisión del incremento 023 (despliegue con token de espacio de trabajo, 2026-11-26):
+
+- D-125: la cuenta de Railway del equipo no supera la verificación automática y no puede crear tokens de proyecto, pero sí tokens de espacio de trabajo; los workflows de despliegue y de seed usan `RAILWAY_API_TOKEN` y enlazan el proyecto con `RAILWAY_PROJECT_ID`. Se mantiene el plan de prueba gratuito.
